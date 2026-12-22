@@ -143,13 +143,7 @@
 // Uncomment the following line to get the NumPad layer instead (numpad on the
 // right hand, NumRow keys on the left hand).
 
-// #define NUM_LAYER_NUMPAD
-
-// Uncomment the following line to add a toggle key to the NumPad layer on the
-// NumRow layer (left hand, bottom row, 3rd key). Pressing it again exits NumPad.
-
-#define NUMPAD_TOGGLE
-
+#define NUM_LAYER_NUMPAD
 
 /******************************************************************************
  * Other Options
