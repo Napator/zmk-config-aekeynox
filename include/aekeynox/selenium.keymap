@@ -162,10 +162,10 @@
     numpad_layer: numpad_layer {
       display-name = "NumPad";
       bindings = <SELENIUM_KEYMAP_BINDINGS(
-        &trans  ,  C_EURO         C_LGQT     C_RGQT  S_DLLR  S_PRCNT  ,   S_FSLH   &nm7  &nm8  &nm9  &none  ,  &trans ,
-        &trans  ,  CP1252_SECTION S_N2       S_N3    S_N4    S_N5     ,   S_MINUS  &nm4  &nm5  &nm6  &nm0   ,  &trans ,
-        &trans  ,  &unit_m3h      &unit_degc C_RDQT  C_CENT  C_DEG    ,   S_COMMA  &nm1  &nm2  &nm3  S_DOT  ,  &trans ,
-                                          &trans , C_NBSP , &trans    ,   &trans , C_NBSP , &trans
+        &trans  ,  C_EURO C_LGQT          C_RGQT     S_DLLR    S_PRCNT  ,   S_FSLH   &nm7  &nm8  &nm9  &none  ,  &trans ,
+        &trans  ,  C_EURO CP1252_SECTION  &unit_degc &unit_m3h S_N5     ,   S_MINUS  &nm4  &nm5  &nm6  &nm0   ,  &trans ,
+        &trans  ,  &none  &none  C_RDQT   C_CENT     C_DEG              ,   S_COMMA  &nm1  &nm2  &nm3  S_DOT  ,  &trans ,
+                                          &trans , C_NBSP , &trans      ,   &trans , C_NBSP , &trans
       )>;
     };
 
