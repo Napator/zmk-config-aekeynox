@@ -6,19 +6,21 @@
 
 // Human-readable constants for the layer indexes.
 // Make sure to update this table if you edit the order / number of layers in the keymap.
-#define BASE_LAYER     0
-#define NAV_LOCK_LAYER 1
-#define SYMBOLS_LAYER  2
-#define VIM_NAV_LAYER  3
-#define NAV_NUM_LAYER  4
-#define CALLUM_LAYER   5
-#define NUM_ROW_LAYER  6
-#define NUMPAD_LAYER   7
-#define FN_MEDIA_LAYER 8
+#define BASE_LAYER      0
+#define NAV_LOCK_LAYER  1
+#define SYMBOLS_LAYER   2
+#define VIM_NAV_LAYER   3
+#define NAV_NUM_LAYER   4
+#define CALLUM_LAYER    5
+#define NUM_ROW_LAYER   6
+#define NUMPAD_LAYER    7
+#define FN_MEDIA_LAYER  8
+#define ODK_LAYER       9
+#define ODK_SHIFT_LAYER 10
 
 // Potentially used by other keymaps deriving from this one, who may add extra layers.
 // Make sure this stays equal to <index_of_last_layer> + 1
-#define EXTRA_LAYERS_START_INDEX 9
+#define EXTRA_LAYERS_START_INDEX 11
 
 
 /**
@@ -35,7 +37,7 @@
   #define ALT_CTL LALT
 #endif
 
-// Unconditionnal home row mods, needed by the fn/media layer, since combining
+// Unconditional home row mods, needed by the fn/media layer, since combining
 // modifiers on the thumb-taps variant with this layer can be tricky.
 // Hopefully, this issue can be cleanly resolved with mod-holds someday.
 #define UH1 hrm ALT_CTL
@@ -116,19 +118,19 @@
 #endif
 
 #ifdef LHAND_SPACE
-  #define LTHUMB_TT  &hrm CTL_CMD SPACE
+  #define LTHUMB_TT  &hrmsp CTL_CMD 0
   #define RTHUMB_TT  &magic_backspace
-  #define LTHUMB_HRM &MHLT NAV_LAYER SPACE
+  #define LTHUMB_HRM &ltsp NAV_LAYER 0
   #define RTHUMB_HRM &magic_backspace
-  #define LTHUMB_S34 &MHLT NAV_LAYER SPACE
+  #define LTHUMB_S34 &ltsp NAV_LAYER 0
   #define RTHUMB_S34 &magic_backspace_34_keys
 #else
   #define LTHUMB_TT  &mt CTL_CMD BACKSPACE
   #define RTHUMB_TT  &magic_space
   #define LTHUMB_HRM &MHSC NAV_LAYER BACKSPACE
-  #define RTHUMB_HRM &MHLT NAV_LAYER SPACE
+  #define RTHUMB_HRM &ltsp NAV_LAYER 0
   #define LTHUMB_S34 &MHSC NAV_LAYER BACKSPACE
-  #define RTHUMB_S34 &MHLT S34_LAYER SPACE
+  #define RTHUMB_S34 &ltsp S34_LAYER 0
 #endif
 
 #ifdef HT_NONE
@@ -136,7 +138,7 @@
   #define LTHUMB_HOME   &kp CTL_CMD
   #define LTHUMB_REACH  &kp GUI_OPT
   #define RTHUMB_REACH  &MHMO NAV_LAYER
-  #define RTHUMB_HOME   &kp SPACE
+  #define RTHUMB_HOME   &nbspace
   #define RTHUMB_TUCK   &mo SYMBOLS_LAYER
 #elifdef HT_THUMB_TAPS
   #define LTHUMB_TUCK   &shift_caps
@@ -194,7 +196,7 @@
 &sl { ignore-modifiers; }; // keep one-shot-mods when chained into a one-shot-layer
 &sk { quick-release; };    // must-have! (lots of false positives otherwise)
 
-// add our common tap-hold parametesr to the default options
+// add our common tap-hold parameters to the default options
 &mt {
   tapping-term-ms = <SHORT_TAPPING_TERM>;
   quick-tap-ms = <QUICK_TAP>;
@@ -207,6 +209,8 @@
 
 / {
   behaviors {
+    TWO_LEVEL_KEY(nbspace, &kp SPACE, C_NBSP) // space, no-break space
+
     OMIT_IF_NO_REF hrm: homerow_mods {
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
@@ -215,6 +219,14 @@
       flavor = "tap-preferred";
       bindings = <&kp>, <&kp>;
     };
+    OMIT_IF_NO_REF hrmsp: homerow_mods_space {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      tapping-term-ms = <TAPPING_TERM>;
+      quick-tap-ms = <QUICK_TAP>;
+      flavor = "tap-preferred";
+      bindings = <&kp>, <&nbspace>;
+    };
     OMIT_IF_NO_REF sc: space_cadet { // same as lt, but with hold-preferred
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
@@ -222,6 +234,14 @@
       quick-tap-ms = <QUICK_TAP>;
       flavor = "hold-preferred";
       bindings = <&mo>, <&kp>;
+    };
+    OMIT_IF_NO_REF ltsp: layer_tap_space {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      tapping-term-ms = <TAPPING_TERM>;
+      quick-tap-ms = <QUICK_TAP>;
+      flavor = "tap-preferred";
+      bindings = <&mo>, <&nbspace>;
     };
 
     // like ZMK's sticky layer (sl) but with a more robust timing
@@ -257,7 +277,7 @@
       hold-while-undecided;
     };
 
-    // mod‐morph to have Capslock on double‐tap Shift
+    // mod-morph to have Capslock on double-tap Shift
     OMIT_IF_NO_REF shift_caps: shift_caps {
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
@@ -275,21 +295,21 @@
     OMIT_IF_NO_REF magic_backspace: magic_backspace {
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
-      bindings = <&MHSC NAV_LAYER BACKSPACE>, <&MHLT NAV_LAYER SPACE>;
+      bindings = <&sc NAV_LAYER BACKSPACE>, <&ltsp NAV_LAYER 0>;
       mods      = <MOD_LSFT>;
       keep-mods = <MOD_LSFT>;
     };
     OMIT_IF_NO_REF magic_space: magic_space {
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
-      bindings = <&MHLT NAV_LAYER SPACE>, <&MHSC NAV_LAYER BACKSPACE>;
+      bindings = <&ltsp NAV_LAYER 0>, <&sc NAV_LAYER BACKSPACE>;
       mods      = <MOD_LCTL>;
       keep-mods = <MOD_LCTL>;
     };
     OMIT_IF_NO_REF magic_backspace_34_keys: magic_backspace_34_keys {
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
-      bindings = <&MHSC HRM_LAYER BACKSPACE>, <&MHLT HRM_LAYER SPACE>;
+      bindings = <&sc HRM_LAYER BACKSPACE>, <&ltsp HRM_LAYER 0>;
       mods      = <MOD_LSFT>;
       keep-mods = <MOD_LSFT>;
     };

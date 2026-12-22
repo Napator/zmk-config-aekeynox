@@ -12,12 +12,6 @@
 #define QUICK_TAP 200
 #endif
 
-// Hummingbird variant
-
-#ifdef LESS_THAN_3X5_KEYS
-  #define ENABLE_HUMMINGBIRD_MODE
-#endif
-
 // Arsenik variant (only supports HRM at the moment)
 // for keebs with a central space bar, that can be reached with any thumb
 
@@ -60,14 +54,6 @@
 
 #ifdef LOW_MEMORY_DEVICE
   #define OMIT_IF_NO_REF /omit-if-no-ref/
-  // #undef memery-hungry options here
 #else
   #define OMIT_IF_NO_REF
-#endif
-
-// Outer Keys
-
-#ifdef KB_EXTRA_LAYERS_NONE
-  // enable outer alpha keys if needed
-  #define USE_ALPHA_ON_OUTER_KEYS
 #endif

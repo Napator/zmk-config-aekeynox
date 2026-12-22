@@ -1,9 +1,9 @@
-// By default, the firmware will be built with HRM support for an AZERTY (France) host.
+// Firmware configuration: Ergo-L emulated on an AZERTY (France) host.
 // Uncomment definitions in this file to activate options.
 
 
 /******************************************************************************
- * Host Computer OS (layout is fixed to AZERTY France)
+ * Host Computer OS (AZERTY France host, Ergo-L emulation)
 ******************************************************************************/
 
 // Some keyboard shortcuts and symbols vary between Windows / macOS / Linux.
@@ -12,16 +12,8 @@
 // #define MACOS
 // #define LINUX
 
-
-/******************************************************************************
- * Layout Emulation
-******************************************************************************/
-
-// Uncomment to emulate Ergo-L on the AZERTY host.
-#define KB_EMULATION_ERGOL
-
 // [Experimental]
-// Uncomment the following line for an extended character support on Windows.
+// Uncomment the following line for extended character support on Windows.
 // Useless on non-Windows hosts, recommended on Windows.
 // XXX This assumes NumLock is ON. It will not work otherwise.
 
@@ -49,7 +41,7 @@
 
 // This defines how quickly (in ms) you need to press and release a hold-tap
 // with the "hold-preferred" flavor for it to be considered a tap. These
-// hold-taps include the ones that don’t produce text when tapped.
+// hold-taps include the ones that don't produce text when tapped.
 // Keep this value low if you press Enter or Escape by mistake too often.
 
 #define SHORT_TAPPING_TERM 150
@@ -60,7 +52,7 @@
 
 #define QUICK_TAP 200
 
-// For more information on how hold-taps operate, feel free to read ZMK’s docs:
+// For more information on how hold-taps operate, feel free to read ZMK's docs:
 // https://zmk.dev/docs/keymaps/behaviors/hold-tap
 
 
@@ -73,6 +65,7 @@
 // right hand, NumRow keys on the left hand).
 
 #define NUM_LAYER_NUMPAD
+
 
 /******************************************************************************
  * Other Options
@@ -114,13 +107,3 @@
 // Beware: this increases the typing load of the left thumb.
 
 // #define LEFT_HAND_SPACE
-
-// [Experimental]
-// Uncomment the following line to enable a hummingbird-style adaptation of
-// your keyboard layout. Keys that are originally on the ZBN/ QWERTY-positions
-// will be duplicated on a 1dk layer. This reduces the number of keys required to
-// write texts, and thus limits finger movement (at the cost of a couple of extra
-// keystrokes). The adaptations are layout-specific; as of today, only Ergol is
-// supported.
-
-// #define ENABLE_HUMMINGBIRD_MODE

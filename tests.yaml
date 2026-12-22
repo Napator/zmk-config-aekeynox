@@ -1,21 +1,21 @@
-# Keymap Checks (AZERTY host)
+# Keymap Checks (AZERTY host -> Ergo-L emulation)
 include:
 
-    # Default user config (AZERTY + Ergo-L emulation + Windows CP1252)
+    # Default user config (Windows CP1252)
   - board: quacken_flex/rp2040
     artifact-name: default
 
-    # AZERTY + Ergo-L emulation (Linux)
+    # Linux host
   - board: quacken_flex/rp2040
     artifact-name: azerty_to_ergol_linux
-    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DKB_EMULATION_ERGOL;-DLINUX"
+    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DLINUX"
 
-    # AZERTY + Ergo-L emulation (macOS)
+    # macOS host
   - board: quacken_flex/rp2040
     artifact-name: azerty_to_ergol_macos
-    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DKB_EMULATION_ERGOL;-DMACOS"
+    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DMACOS"
 
-    # AZERTY + Vim + NumPad
+    # Vim + NumPad + CP1252
   - board: quacken_flex/rp2040
     artifact-name: azerty_vim_numpad
-    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DVIM_NAVIGATION;-DNUM_LAYER_NUMPAD;-DKB_EMULATION_ERGOL;-DENABLE_CP1252_ALT_CODES"
+    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DVIM_NAVIGATION;-DNUM_LAYER_NUMPAD;-DENABLE_CP1252_ALT_CODES"
