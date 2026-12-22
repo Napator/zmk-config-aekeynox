@@ -14,10 +14,11 @@
 #define CALLUM_LAYER   5
 #define NUM_ROW_LAYER  6
 #define FN_MEDIA_LAYER 7
+#define NUMPAD_LAYER   8
 
 // Potentially used by other keymaps deriving from this one, who may add extra layers.
 // Make sure this stays equal to <index_of_last_layer> + 1
-#define EXTRA_LAYERS_START_INDEX 8
+#define EXTRA_LAYERS_START_INDEX 9
 
 
 /**
@@ -81,17 +82,24 @@
   #define MHLT lt
 #endif
 
+// Number layer reached from the number keys: NumRow (default) or NumPad.
+#ifdef NUM_LAYER_NUMPAD
+  #define NUMBER_LAYER NUMPAD_LAYER
+#else
+  #define NUMBER_LAYER NUM_ROW_LAYER
+#endif
+
 #ifdef CALLUM_NAVIGATION
   #define NAV_LAYER CALLUM_LAYER
-  #define NUM_LAYER NUM_ROW_LAYER
-  #define HRM_LAYER NUM_ROW_LAYER
-  #define S34_LAYER NUM_ROW_LAYER
+  #define NUM_LAYER NUMBER_LAYER
+  #define HRM_LAYER NUMBER_LAYER
+  #define S34_LAYER NUMBER_LAYER
   #define REACH_TAP ESCAPE
 #elif defined VIM_NAVIGATION
   #define NAV_LAYER VIM_NAV_LAYER
-  #define NUM_LAYER NUM_ROW_LAYER
-  #define HRM_LAYER NUM_ROW_LAYER
-  #define S34_LAYER NUM_ROW_LAYER
+  #define NUM_LAYER NUMBER_LAYER
+  #define HRM_LAYER NUMBER_LAYER
+  #define S34_LAYER NUMBER_LAYER
   #define REACH_TAP ESCAPE
 #else
   #define NAV_LAYER NAV_NUM_LAYER
