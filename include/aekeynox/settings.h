@@ -1,102 +1,31 @@
-// By default, the firmware will be built with HRM support for a QWERTY computer.
+// By default, the firmware will be built with HRM support for an AZERTY (France) host.
 // Uncomment definitions in this file to activate options.
 
 
 /******************************************************************************
- * Host Computer (keyboard layout and OS)
+ * Host Computer OS (layout is fixed to AZERTY France)
 ******************************************************************************/
 
-// Uncomment one of the following lines if the host computer is configured with
-// a non-QWERTY-ANSI keyboard layout. This is required to set an appropriate
-// 'Symbols' layer and relevant keyboard shortcuts in the 'Nav' layer.
-
-#define KB_LAYOUT_AZERTY            // France
-// #define KB_LAYOUT_AZERTY_BE         // Belgium
-// #define KB_LAYOUT_BEPO              // France
-// #define KB_LAYOUT_BEPOLAR           // France
-// #define KB_LAYOUT_DVORAK            // US
-// #define KB_LAYOUT_ERGOL             // France
-// #define KB_LAYOUT_ERGLACE           // France
-// #define KB_LAYOUT_QWERTY_BR         // Brazil
-// #define KB_LAYOUT_QWERTY_DK         // Denmark
-// #define KB_LAYOUT_QWERTY_EE         // Estonia
-// #define KB_LAYOUT_QWERTY_ES         // Spain
-// #define KB_LAYOUT_QWERTY_INTL       // US (International)
-// #define KB_LAYOUT_QWERTY_IT         // Italy
-// #define KB_LAYOUT_QWERTY_LAFAYETTE  // France
-// #define KB_LAYOUT_QWERTY_LATAM      // Latin America
-// #define KB_LAYOUT_QWERTY_LV         // Latvia (Programmers)
-// #define KB_LAYOUT_QWERTY_NO         // Norway
-// #define KB_LAYOUT_QWERTY_PL         // Poland (Programmers)
-// #define KB_LAYOUT_QWERTY_PT         // Portugal
-// #define KB_LAYOUT_QWERTY_RO         // Romania (Programmers)
-// #define KB_LAYOUT_QWERTY_SE         // Sweden, Finland
-// #define KB_LAYOUT_QWERTZ_CH_DE      // Switzerland (German)
-// #define KB_LAYOUT_QWERTZ_CH_FR      // Switzerland (French)
-// #define KB_LAYOUT_QWERTZ_CZ         // Czechia
-// #define KB_LAYOUT_QWERTZ_DE         // Germany, Austria
-// #define KB_LAYOUT_QWERTZ_HR         // Bosnia, Croatia, Serbia, Slovenia
-// #define KB_LAYOUT_QWERTZ_HU         // Hungary
-// #define KB_LAYOUT_QWERTZ_SK         // Slovakia
-
-// Some keyboard layouts and shortcuts may vary between Windows / macOS / Linux.
-// Uncomment one of the following lines if the host computer doen't run Windows.
+// Some keyboard shortcuts and symbols vary between Windows / macOS / Linux.
+// Uncomment one of the following lines if the host computer doesn't run Windows.
 
 // #define MACOS
 // #define LINUX
 
 
 /******************************************************************************
- * Extra Layers
-******************************************************************************/
-
-// By default, Ækeynox fits all non-ASCII layouts on a 3×10 grid by:
-//  - replacing the the semicolon key by a one-shot layer key (1dk)
-//  - adding two layers, 1dk and 1dkShift, containing all non-ASCII characters
-// These 1dk layers are defined by default to best match the requested layout,
-// but you can override them by uncommenting one of the lines below, e.g. to
-// use them along with QWERTY-intl.
-// Alternatively, you may uncomment the last line to use the outer columns
-// for 4 extra alpha keys instead of the default Tab, Escape, Backspace, Enter.
-
-#define KB_EXTRA_LAYERS_AUTO      // default (recommended)
-// #define KB_EXTRA_LAYERS_ALTGR     // default for LV, PL, RO
-// #define KB_EXTRA_LAYERS_ALPINE    // default for CH, DE, IT
-// #define KB_EXTRA_LAYERS_IBERICAN  // default for BR, ES, LATAM, PT
-// #define KB_EXTRA_LAYERS_NORDIC    // default for DK, FI, NO, SE
-// #define KB_EXTRA_LAYERS_NONE      // no 1dk layers, use outer cols
-
-
-/******************************************************************************
  * Layout Emulation
 ******************************************************************************/
 
-// [Experimental]
-// Uncomment one of the following lines to enable layout emulation,
-// i.e. to type in another keyboard layout than the host computer's.
-//  - Keymaps for QWERTY/English will work fine, as they're just a permutation
-//    of regular QWERTY keys.
-//  - Keymaps for other languages and host layouts are trickier, and provide a
-//    partial emulation only. QWERTY-intl hosts usually give the best results.
-
-// #define KB_EMULATION_COLEMAK          // host: QWERTY
-// #define KB_EMULATION_COLEMAK_DH       // host: QWERTY
-// #define KB_EMULATION_DVORAK           // host: QWERTY
-#define KB_EMULATION_ERGOL            // host: QWERTY-intl or AZERTY
-// #define KB_EMULATION_QWERTY_LAFAYETTE // host: QWERTY-intl or AZERTY
+// Uncomment to emulate Ergo-L on the AZERTY host.
+#define KB_EMULATION_ERGOL
 
 // [Experimental]
 // Uncomment the following line for an extended character support on Windows.
-// Useless on QWERTY/English keymaps or non-Windows hosts, recommended otherwise.
+// Useless on non-Windows hosts, recommended on Windows.
 // XXX This assumes NumLock is ON. It will not work otherwise.
 
 #define ENABLE_CP1252_ALT_CODES
-
-// [Experimental]
-// Uncomment the following line for an improved dead key support.
-// This only applies to some Hummingbird keymaps and layout emulations.
-
-// #define ENABLE_FANCY_DEAD_KEYS
 
 
 /******************************************************************************
