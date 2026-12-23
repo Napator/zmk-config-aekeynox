@@ -1,61 +1,32 @@
-Keymap Configuration Guide
-====================================================================================================
+# Keymap Configuration Guide
 
-This keymap emulates **Ergo-L** on an **AZERTY (France)** host.
+This keymap emulates **Ergo-L** on a **Windows AZERTY (France)** host.
+Only the configuration selected in [`settings.h`](settings.h) is supported:
 
-[`settings.h`](settings.h)
-----------------------------------------------------------------------------------------------------
+- Windows CP1252 Alt codes for extended characters (**NumLock must be ON**).
+- Home-row mods, without pinky Shift or modifier holds.
+- Vim navigation and NumPad.
+- Space on the right thumb, Backspace on the left thumb.
 
-This is where options can be safely selected:
+The hold-tap timings remain adjustable in `settings.h`: `TAPPING_TERM` (300 ms),
+`SHORT_TAPPING_TERM` (150 ms), and `QUICK_TAP` (200 ms).
+The option definitions document the fixed configuration; alternative variants
+have been removed, so commenting them out does not select another variant.
 
-### Host OS
+## Layers
 
-By default, Windows is targeted (`ENABLE_CP1252_ALT_CODES` enables Windows Alt-codes for extended
-characters like `É`, `Ç`, `œ`, `«`, `»`, etc.).
-Uncomment `MACOS` or `LINUX` for macOS or Linux hosts.
+[`selenium.keymap`](selenium.keymap) defines eight layers: Base, NavLock, Symbols,
+VimNav, NumPad, FnMedia, 1dk, and 1dkShift.
+NavLock provides navigation and numbers; its thumb keys send Backspace and
+Shift+Space directly, without activating another navigation layer.
+Layer indexes in [`hold_taps.dtsi`](hold_taps.dtsi) match this order.
 
-### Hold-Taps
+The unit macros `m³/h` and `°C` remain available on NumPad.
+The default binding layout is 42 keys (3×6 + 3 thumbs per hand).
 
-`HT_*` selects the [Selenium] hold-tap flavor:
+## Build validation
 
-- [EZ]  / `HT_NONE`: no hold-taps at all, for gamers or absolute beginners
-- [TT]  / `HT_THUMB_TAPS`: thumb-taps, a good option to get started with standard keyboards
-- [HRM] / `HT_HOME_ROW_MODS`: home row mods — default and recommended flavor for experienced users
-- [2TK] / `HT_TWO_THUMB_KEYS`: home row mods on smaller keebs that have only two keys per thumb
-
-[Selenium]:    https://onedeadkey.github.io/selenium
-[EZ]:          https://onedeadkey.github.io/selenium/#flavor-ez
-[TT]:          https://onedeadkey.github.io/selenium/#flavor-tt
-[HRM]:         https://onedeadkey.github.io/selenium/#flavor-hrm
-[2TK]:         https://onedeadkey.github.io/selenium/#flavor-2tk
-[Vim variant]: https://onedeadkey.github.io/selenium/#vim-variant
-
-### Other Options
-
-- `NUM_LAYER_NUMPAD` selects the NumPad layer instead of NumRow
-- `VIM_NAVIGATION` enables the [Vim variant]
-- `CALLUM_NAVIGATION` enables a variant of the `VIM_NAVIGATION` layer with Callum-mods
-
-
-[`selenium.keymap`](selenium.keymap)
-----------------------------------------------------------------------------------------------------
-
-This file defines all layers directly (Base, NavLock, Symbols, VimNav, NavNum, CalTee, NumRow,
-NumPad, FnMedia, 1dk, 1dkShift).
-
-See the [customizing ZMK](https://zmk.dev/docs/customization) documentation.
-
-
-Debugging
-----------------------------------------------------------------------------------------------------
-
-When working on keymap files, many errors can be caught by the preprocessor if ZMK is installed
-locally:
-
-```sh
-# check the output with the default options
-clang -E selenium.c -I/path/to/zmk
-
-# check the output for Linux
-clang -E selenium.c -I/path/to/zmk -DCI_IGNORE_USER_SETTINGS -DLINUX
-```
+The GitHub Actions test workflow builds the selected configuration for
+`quacken_flex/rp2040`, using the single entry in [`tests.yaml`](../../tests.yaml).
+See the [ZMK customization documentation](https://zmk.dev/docs/customization)
+for local firmware builds.

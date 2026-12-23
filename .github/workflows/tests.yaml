@@ -1,4 +1,4 @@
-name: Test keymap options
+name: Test selected keymap
 on: [pull_request, workflow_dispatch]
 
 jobs:

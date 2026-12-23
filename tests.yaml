@@ -1,21 +1,6 @@
-# Keymap Checks (AZERTY host -> Ergo-L emulation)
+# Selected configuration: Windows AZERTY -> Ergo-L, HRM, Vim, NumPad, CP1252.
 include:
-
-    # Default user config (Windows CP1252)
-  - board: quacken_flex/rp2040
-    artifact-name: default
-
-    # Linux host
-  - board: quacken_flex/rp2040
-    artifact-name: azerty_to_ergol_linux
-    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DLINUX"
-
-    # macOS host
-  - board: quacken_flex/rp2040
-    artifact-name: azerty_to_ergol_macos
-    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DMACOS"
-
-    # Vim + NumPad + CP1252
   - board: quacken_flex/rp2040
     artifact-name: azerty_vim_numpad
-    cmake-args: -DDTS_EXTRA_CPPFLAGS="-DCI_IGNORE_USER_SETTINGS;-DVIM_NAVIGATION;-DNUM_LAYER_NUMPAD;-DENABLE_CP1252_ALT_CODES"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_POINTING=y

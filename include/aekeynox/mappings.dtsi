@@ -1,7 +1,7 @@
 // clang-format off
 
 // Define a two-level key (e.g. punctuation key)
-#define TWO_LEVEL_KEY(name, base, shift) OMIT_IF_NO_REF name: name { \
+#define TWO_LEVEL_KEY(name, base, shift) name: name {                \
   compatible = "zmk,behavior-mod-morph";                             \
   #binding-cells = <0>;                                              \
   bindings = <base>, <shift>;                                        \
@@ -9,13 +9,13 @@
 };
 
 #define THREE_LEVEL_KEY(name, base, left_shift, right_shift) \
-  OMIT_IF_NO_REF name: name {                                \
+  name: name {                                               \
     compatible = "zmk,behavior-mod-morph";                   \
     #binding-cells = <0>;                                    \
     bindings = <&name##_right>, <left_shift>;                \
     mods = <MOD_LSFT>;                                       \
   };                                                         \
-  OMIT_IF_NO_REF name##_right: name##_right {                \
+  name##_right: name##_right {                               \
     compatible = "zmk,behavior-mod-morph";                   \
     #binding-cells = <0>;                                    \
     bindings = <base>, <right_shift>;                        \
@@ -42,7 +42,7 @@
 
   macros {
 
-    OMIT_IF_NO_REF digraph: digraph {
+    digraph: digraph {
       compatible = "zmk,behavior-macro-two-param";
       #binding-cells = <2>;
       tap-ms = <0>;
@@ -53,36 +53,12 @@
         ;
     };
 
-    OMIT_IF_NO_REF ellipsis: ellipsis {
-      compatible = "zmk,behavior-macro";
-      #binding-cells = <0>;
-      bindings = <&macro_tap S_DOT S_DOT S_DOT>;
-    };
-
-    OMIT_IF_NO_REF caps: caps {
-      compatible = "zmk,behavior-macro-one-param";
-      #binding-cells = <1>;
-      #ifdef MACOS
-      tap-ms = <120>;  // macOS ignores quick CapsLock presses (CapsLockDelay)
-      wait-ms = <40>;
-      #else
-      tap-ms = <0>;
-      wait-ms = <0>;
-      #endif
-      bindings
-        = <&kp CAPS>
-        , <&macro_param_1to1 &kp MACRO_PLACEHOLDER>
-        , <&kp CAPS>
-        ;
-    };
-
   };
 };
 
 // Windows CP1252 Alt-Code Inputs (Alt+01xx / Alt+02xx)
 // Full list: https://altcodeunicode.com/
 
-#ifdef ENABLE_CP1252_ALT_CODES
 / {
   macros {
 
@@ -132,7 +108,6 @@
 #define CP1252_LEFT_GUILLEMET      &alt01xx KP_N7 KP_N1 // «
 #define CP1252_RIGHT_GUILLEMET     &alt01xx KP_N8 KP_N7 // »
 #define CP1252_RIGHT_SINGLE_QUOTE  &alt01xx KP_N4 KP_N6 // ’
-#define CP1252_RIGHT_DOUBLE_QUOTE  &alt01xx KP_N4 KP_N8 // ”
 #define CP1252_EN_DASH             &alt01xx KP_N5 KP_N0 // –
 #define CP1252_EM_DASH             &alt01xx KP_N5 KP_N1 // —
 #define CP1252_ELLIPSIS            &alt01xx KP_N3 KP_N3 // …
@@ -143,6 +118,3 @@
 
 #define CP1252_DEGREE              &alt01xx KP_N7 KP_N6 // °
 #define CP1252_SUPERSCRIPT_THREE   &alt01xx KP_N7 KP_N9 // ³
-#define CP1252_CENT                &alt01xx KP_N6 KP_N2 // ¢
-
-#endif
